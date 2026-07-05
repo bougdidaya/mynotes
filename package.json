@@ -1,0 +1,31 @@
+{
+  "name": "mynotes",
+  "version": "1.0.0",
+  "description": "MyNotes — application éditoriale de gestion de notes, style Medium / Notion / Substack",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "notes",
+    "editorial",
+    "saas",
+    "notion",
+    "medium"
+  ],
+  "author": "MyNotes",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

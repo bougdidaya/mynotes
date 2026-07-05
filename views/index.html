@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyNotes — Votre magazine personnel d'idées</title>
+  <script src="/js/theme.js?v=5"></script>
+  <link rel="stylesheet" href="/css/style.css?v=5" />
+</head>
+<body>
+
+  <button class="theme-toggle" type="button"></button>
+
+  <div class="mobile-topbar">
+    <div class="mobile-topbar__brand">
+      <span class="sidebar__brand-mark">M</span> MyNotes
+    </div>
+    <button class="icon-btn" data-action="toggle-sidebar" aria-label="Ouvrir le menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+
+  <div class="app-shell">
+
+    
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__brand-mark">M</span>
+        <span class="sidebar__brand-name">MyNotes</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <a href="#/accueil" class="sidebar__link active" data-view="accueil">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+          <span>Flux</span> <span class="count" id="stat-total">0</span>
+        </a>
+        <a href="#/favoris" class="sidebar__link" data-view="favoris">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Favoris</span> <span class="count" id="stat-favoris">0</span>
+        </a>
+        <a href="#/corbeille" class="sidebar__link" data-view="corbeille">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          <span>Corbeille</span> <span class="count" id="stat-corbeille">0</span>
+        </a>
+        <a href="/profile" class="sidebar__link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Profil</span>
+        </a>
+      </nav>
+
+      <div>
+        <div class="sidebar__section-title">Tags</div>
+        <div class="sidebar__tags" id="sidebar-tags"></div>
+      </div>
+
+      <div class="sidebar__footer" data-action="logout" title="Se déconnecter">
+        <span class="avatar" data-user-avatar></span>
+        <div>
+          <div class="sidebar__user-name" data-user-name></div>
+          <div class="sidebar__user-email" data-user-email></div>
+        </div>
+      </div>
+    </aside>
+
+    
+    <main class="main">
+      <div class="container">
+
+        
+        <section class="hero">
+          <div>
+            <span class="eyebrow">Bienvenue</span>
+            <h1 class="hero__title">Organisez vos idées comme un magazine personnel.</h1>
+            <p class="hero__subtitle">MyNotes transforme vos notes en un flux éditorial clair, cherchable et toujours à portée de main.</p>
+          </div>
+          <div class="hero__stats">
+            <div>
+              <div class="hero__stat-number" id="hero-total">—</div>
+              <div class="hero__stat-label">Notes</div>
+            </div>
+            <div>
+              <div class="hero__stat-number" id="hero-favoris">—</div>
+              <div class="hero__stat-label">Favoris</div>
+            </div>
+          </div>
+        </section>
+
+        
+        <div class="section-header">
+          <div>
+            <h2 id="section-title">Votre flux éditorial</h2>
+            <p style="color:var(--muted);font-size:0.9rem;margin-top:4px;" id="section-subtitle">Toutes vos notes actives, organisées comme un magazine.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="search-input" placeholder="Rechercher par titre, contenu ou tag... (raccourci : /)" />
+            <button class="search-box__clear hidden" id="search-clear" type="button" aria-label="Effacer la recherche">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <select class="filter-select" id="sort-select">
+            <option value="recent">Plus récent</option>
+            <option value="ancien">Plus ancien</option>
+            <option value="titre">Titre (A-Z)</option>
+          </select>
+          <button class="btn btn-primary" data-action="new-note">+ Nouvelle note</button>
+        </div>
+
+        
+        <div class="filters-bar hidden" id="filters-bar">
+          <span id="results-count"></span>
+          <div class="active-tag-pills" id="active-tag-pills"></div>
+          <button class="btn btn-ghost btn-sm" id="clear-filters" type="button">Effacer les filtres</button>
+        </div>
+
+        
+        <section class="notes-grid" id="notes-grid"></section>
+
+      </div>
+    </main>
+  </div>
+
+  
+  <div class="modal-overlay hidden" id="note-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="modal-heading">Nouvelle note</h3>
+        <div class="editor-toolbar">
+          <button class="icon-btn" data-action="toggle-pin-modal" id="modal-pin-btn" title="Épingler cette note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14l-1.4-1.4c-.4-.4-.6-.9-.6-1.4V9a5 5 0 0 0-10 0v5.2c0 .5-.2 1-.6 1.4L5 17Z"/></svg>
+          </button>
+          <button class="btn btn-ghost btn-sm" id="toggle-preview-btn" type="button">Aperçu</button>
+          <button class="icon-btn" data-action="close-modal" aria-label="Fermer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="modal__body">
+        <div class="field-group">
+          <input type="text" class="input-titre" id="note-title-input" placeholder="Titre de votre note" />
+        </div>
+        <div class="field-group">
+          <textarea class="textarea-contenu" id="note-content-input" placeholder="Écrivez votre idée ici... (Markdown supporté : **gras**, *italique*, # titre, - liste, [lien](url))"></textarea>
+          <div class="md-preview hidden" id="note-content-preview"></div>
+        </div>
+        <div class="field-group">
+          <label>Tags</label>
+          <div class="tags-input-wrap" id="tags-input-wrap">
+            <input type="text" id="tag-input" placeholder="Ajouter un tag et appuyer sur Entrée" />
+          </div>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <span class="modal__meta" id="modal-meta"></span>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-ghost" id="export-md-btn" type="button">Exporter en .md</button>
+          <button class="btn btn-ghost" data-action="close-modal">Annuler</button>
+          <button class="btn btn-primary" data-action="save-note">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/auth.js?v=5"></script>
+  <script src="/js/notes.js?v=5"></script>
+  <script src="/js/markdown.js?v=5"></script>
+  <script src="/js/app.js?v=5"></script>
+</body>
+</html>

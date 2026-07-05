@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion — MyNotes</title>
+  <script src="/js/theme.js?v=5"></script>
+  <link rel="stylesheet" href="/css/style.css?v=5" />
+</head>
+<body>
+  <button class="theme-toggle" type="button"></button>
+  <div class="auth-page">
+    <section class="auth-visual">
+      <div class="auth-visual__brand">
+        <span class="sidebar__brand-mark">M</span> MyNotes
+      </div>
+      <p class="auth-visual__quote">"Organisez vos idées comme un magazine personnel."</p>
+      <p class="auth-visual__footer">Un espace éditorial pour vos notes, pensées et projets.</p>
+    </section>
+
+    <section class="auth-form-panel">
+      <form class="auth-form" id="login-form" novalidate>
+        <h1>Bon retour.</h1>
+        <p class="subtitle">Connectez-vous pour retrouver votre flux.</p>
+
+        <div class="form-error"></div>
+
+        <div class="field-group">
+          <label for="email">Adresse email</label>
+          <input type="email" id="email" name="email" placeholder="vous@exemple.com" required />
+        </div>
+        <div class="field-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Se connecter</button>
+
+        <p class="auth-form__switch">Pas encore de compte ? <a href="/register">Créer un compte</a></p>
+      </form>
+    </section>
+  </div>
+
+  <script src="/js/auth.js?v=5"></script>
+</body>
+</html>

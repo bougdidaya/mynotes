@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Créer un compte — MyNotes</title>
+  <script src="/js/theme.js?v=5"></script>
+  <link rel="stylesheet" href="/css/style.css?v=5" />
+</head>
+<body>
+  <button class="theme-toggle" type="button"></button>
+  <div class="auth-page">
+    <section class="auth-visual">
+      <div class="auth-visual__brand">
+        <span class="sidebar__brand-mark">M</span> MyNotes
+      </div>
+      <p class="auth-visual__quote">"Chaque idée mérite un bel espace pour exister."</p>
+      <p class="auth-visual__footer">Rejoignez MyNotes et donnez à vos notes une mise en page éditoriale.</p>
+    </section>
+
+    <section class="auth-form-panel">
+      <form class="auth-form" id="register-form" novalidate>
+        <h1>Créer un compte</h1>
+        <p class="subtitle">Commencez à organiser vos idées dès aujourd'hui.</p>
+
+        <div class="form-error"></div>
+
+        <div class="field-group">
+          <label for="nom">Nom complet</label>
+          <input type="text" id="nom" name="nom" placeholder="Jane Doe" required />
+        </div>
+        <div class="field-group">
+          <label for="email">Adresse email</label>
+          <input type="email" id="email" name="email" placeholder="vous@exemple.com" required />
+        </div>
+        <div class="field-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" name="password" placeholder="6 caractères minimum" required minlength="6" />
+        </div>
+        <div class="field-group">
+          <label for="passwordConfirm">Confirmer le mot de passe</label>
+          <input type="password" id="passwordConfirm" name="passwordConfirm" placeholder="••••••••" required minlength="6" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Créer mon compte</button>
+
+        <p class="auth-form__switch">Déjà un compte ? <a href="/login">Se connecter</a></p>
+      </form>
+    </section>
+  </div>
+
+  <script src="/js/auth.js?v=5"></script>
+</body>
+</html>
